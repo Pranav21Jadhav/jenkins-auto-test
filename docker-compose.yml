@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  jenkins:
+    image: jenkins/jenkins:lts-jdk11
+    # We use 'privileged' and 'user: root' for lab simplicity.
+    # This gives Jenkins permission to use the Docker socket.
+    privileged: true
+    user: root 
+    ports:
+      - "8081:8080"  # Main Jenkins UI
+      - "50000:50000" # For build agents
+    volumes:
+      # Persist Jenkins data
+      - jenkins_home:/var/jenkins_home
+      # Mount the Docker socket to use Docker-from-Docker
+      - /var/run/docker.sock:/var/run/docker.sock
+volumes:
+  jenkins_home:
